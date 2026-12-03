@@ -1,3 +1,3 @@
 # SigmaOS Fork
 
-Forked from omacom/sigmaos-community (MIT; copyright in LICENSE). SigmaOS branding on repo docs.
+SigmaOS-native community artwork component. Portraits and page served by a single Cloudflare Worker.
