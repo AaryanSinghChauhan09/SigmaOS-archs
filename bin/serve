@@ -11,8 +11,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const port = Number(process.argv[2] ?? process.env.PORT ?? 3000);
 
 const IMAGES = {
-  "/king.jpeg": "omarch-king.jpeg",
-  "/queen.jpeg": "omarch-queen.jpeg",
+  "/king.jpeg": "sigmaos-king.jpeg",
+  "/queen.jpeg": "sigmaos-queen.jpeg",
   "/og.jpeg": "og.jpeg",
 };
 
@@ -61,7 +61,7 @@ const server = createServer(async (request, response) => {
   response.end();
 });
 
-server.listen(port, () => console.log(`The Omarchs hold court at http://localhost:${port}`));
+server.listen(port, () => console.log(`The SigmaOS Court hold court at http://localhost:${port}`));
 
 for await (const event of watch(root)) {
   if (event.filename !== "index.html") continue;

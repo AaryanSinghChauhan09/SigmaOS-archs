@@ -1,6 +1,6 @@
 [component]
-name = "sigmaos-archs"
-id = "sigmaos-archs"
+name = "sigmaos-community-site"
+id = "sigmaos-community-site"
 kind = "component"
 license = "GPL-3.0-or-later"
 

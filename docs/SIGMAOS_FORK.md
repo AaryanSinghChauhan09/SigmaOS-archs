@@ -1,3 +1,3 @@
 # SigmaOS Fork
 
-Forked from omacom/omarchs (MIT; copyright in LICENSE). SigmaOS branding on repo docs.
+Forked from omacom/sigmaos-community (MIT; copyright in LICENSE). SigmaOS branding on repo docs.

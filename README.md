@@ -1,8 +1,8 @@
-# SigmaOS Omarchs
+# SigmaOS Community Site
 
-> Forked from SigmaOS/omarchs (MIT). See `SIGMAOS_FORK.md`.
+> Community artwork for SigmaOS.
 
-The King & Queen of the Computer, in the land of [SigmaOS](https://sigmaos.org). Live at [omarchs.fyi](https://omarchs.fyi).
+The King & Queen of the Computer, in the land of [SigmaOS](https://sigmaos.org). Live at [sigmaos.org](https://sigmaos.org).
 
 A single Cloudflare Worker serves the page and both portraits — no build step, no bucket.
 
@@ -10,7 +10,7 @@ A single Cloudflare Worker serves the page and both portraits — no build step,
 
 - `index.html` — the page
 - `worker.mjs` — Worker entry: serves the HTML, the portraits, redirects www → apex
-- `omarch-king.jpeg` / `omarch-queen.jpeg` — Their Majesties (uploaded as `king.jpeg` / `queen.jpeg` modules)
+- `sigmaos-king.jpeg` / `sigmaos-queen.jpeg` — Their Majesties (uploaded as `king.jpeg` / `queen.jpeg` modules)
 - `bin/serve` — local preview with live reload
 - `og.jpeg` — 1200×630 Open Graph card (both monarchs, gold divider)
 
@@ -27,13 +27,13 @@ Serves the same routes as the Worker, straight from disk. Saving `index.html` re
 Upload the Worker as multipart modules (module names come from the `filename=` attribute):
 
 ```sh
-curl -X PUT "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/scripts/omarchs" \
+curl -X PUT "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/scripts/sigmaos-community" \
   -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
   -F 'metadata={"main_module":"worker.mjs","compatibility_date":"2026-08-01"};type=application/json' \
   -F 'worker.mjs=@worker.mjs;type=application/javascript+module;filename=worker.mjs' \
   -F 'index.html=@index.html;type=text/plain;filename=index.html' \
-  -F 'king.jpeg=@omarch-king.jpeg;type=application/octet-stream;filename=king.jpeg' \
-  -F 'queen.jpeg=@omarch-queen.jpeg;type=application/octet-stream;filename=queen.jpeg' \
+  -F 'king.jpeg=@sigmaos-king.jpeg;type=application/octet-stream;filename=king.jpeg' \
+  -F 'queen.jpeg=@sigmaos-queen.jpeg;type=application/octet-stream;filename=queen.jpeg' \
   -F 'og.jpeg=@og.jpeg;type=application/octet-stream;filename=og.jpeg'
 ```
 
